@@ -2,7 +2,7 @@ import axios from "axios";
 
 const baseURL =
   import.meta.env.VITE_API_BASE_URL ||
-  "https://ecobridge-backend-x2uh.onrender.com/api";
+  "https://ecobridge-backend-x2uh.onrender.com";
 
 // Remove trailing space if present
 const cleanBaseURL = baseURL.trim();

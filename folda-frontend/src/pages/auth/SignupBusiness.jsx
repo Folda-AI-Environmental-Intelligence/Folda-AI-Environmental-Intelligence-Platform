@@ -83,7 +83,7 @@ const SignupBusiness = () => {
       <div className="hidden lg:flex lg:w-1/2 relative">
         {/* Background Image */}
         <img
-          src={`${import.meta.env.BASE_URL}/images/Ecobridge.jpg`}
+          src={`${import.meta.env.BASE_URL}/images/Folda.jpg`}
           alt="Background"
           className="absolute inset-0 w-full h-full object-cover"
           onError={(e) => {
@@ -97,14 +97,14 @@ const SignupBusiness = () => {
         <div className="relative z-10 flex flex-col justify-between p-12 w-full text-white">
           {/* Top - Logo */}
           <div>
-            <h1 className="text-5xl font-bold tracking-tight">EcoBridge</h1>
+            <h1 className="text-5xl font-bold tracking-tight">Folda</h1>
           </div>
 
           {/* Bottom - Tagline */}
           <div>
-            <p className="text-lg font-medium mb-1">Track. Sort. Sustain.</p>
+            <p className="text-lg font-medium mb-1">Classify. Connect. Recover. Report.</p>
             <p className="text-base opacity-90">
-              Smart waste logging for responsible organizations.
+              AI-powered environmental intelligence for SMEs.
             </p>
           </div>
         </div>
@@ -347,3 +347,4 @@ const SignupBusiness = () => {
 };
 
 export default SignupBusiness;
+

@@ -1,49 +1,48 @@
-# EcoBridge Waste Intelligence Platform
+# Folda AI Environmental Intelligence Platform
 
-Welcome to the EcoBridge development team! This platform leverages AI and Data Science to help hospitality SMEs track and recover waste. 
+Folda is an AI-powered environmental intelligence and circular resource matching platform for SMEs. The name comes from an Old English word for earth, land, or ground, and also suggests a folder that contains connected engines for classification, circular reuse, network data, and operations.
 
----
+## Product Architecture
 
-## Contribution Guidelines (Team Rules)
+- **Folda**: Parent platform for SME environmental intelligence, circular resource matching, and SDG 15 reporting.
+- **ReSourceIQ**: AI engine for material classification, reuse suggestions, contamination checks, and value recommendation.
+- **Upura**: Circular economy engine for reuse pathways, landfill diversion, circular matching, and recovery recommendations.
+- **Knode**: Network/data layer connecting SME materials, sourcing signals, recovery partners, pickup activity, and impact data.
+- **Vecta**: Operational bridge for pickup coordination, partner matching, logistics status, and SME-to-partner communication.
 
-To keep our code clean and avoid "Merge Hell," we follow a strict branching and PR process.
+## Current Implementation
 
-### 1. Never Push Directly to `main`
-The `main` branch is for production-ready code only. All development happens on feature branches.
+This repository starts from the EcoBridge frontend MVP and preserves the original EcoBridge project separately. The Folda copy currently includes:
 
-### 2. Branch Naming Convention
-Use descriptive names for your branches:
-- `feat/feature-name` (for new features)
-- `fix/bug-name` (for fixing issues)
-- `docs/update-name` (for documentation)
+- React + Vite frontend
+- Role-based onboarding for SMEs, recovery partners, and admins
+- Authentication screens and protected routes
+- Waste/material logging flow
+- Pickup request and partner listing screens
+- Messaging, notifications, history, settings, and admin dashboard surfaces
+- English/Pidgin language foundation for onboarding, navigation, and settings
 
-*Example:* `feat/waste-logging-form` or `feat/ai-model-integration`
+## Direction
 
-### 3. Workflow Steps
-When you start a new task, follow these commands in your terminal:
+Folda broadens the original concept from hospitality waste logging into an SME environmental intelligence platform. The venture goal is to help SMEs classify waste and byproducts, estimate value, find reuse or recovery partners, coordinate pickup, and report SDG 15 impact.
 
-1. **Pull the latest changes:**
-   ```bash
-   git checkout main
-   git pull origin main
-   
-2. **Create your branch:**
-   git checkout -b feat/your-feature-name
-   
-3. **Work, Commit, and Push:**
-   git add .
-   git commit -m "Briefly describe what you did"
-   git push origin feat/your-feature-name
+## Local Development
 
-4. **Open a Pull Request (PR):**
-   Go to GitHub, find your branch, and click "Compare & pull request." Tag a teammate to review your code!
+```bash
+cd folda-frontend
+npm install
+npm run dev
+```
 
-## Technical Stack (MVP)**
-**Frontend:** React (Vite)
+## Git Workflow
 
-**Backend:** [Insert Tool, e.g., Node/Express or Python/FastAPI]
+Use feature branches and commit in small milestones:
 
-**Data/AI:** [Insert Tool, e.g., Scikit-Learn/Pandas]
+```bash
+git switch -c feat/your-feature-name
+git add .
+git commit -m "feat: describe the change"
+git push origin feat/your-feature-name
+```
 
-**DevOps:** GitHub Actions
-   
+Do not push directly to `main` after the remote repository is connected.

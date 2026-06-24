@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useContext, useState, useEffect } from "react";
 import {
   User,
   Bell,
@@ -7,15 +7,17 @@ import {
   CreditCard,
   ChevronRight,
   Camera,
+  Globe,
 } from "lucide-react";
 import Sidebar from "../components/layout/Sidebar";
 import { useAuth } from "../hooks/useAuth";
 import { api } from "../services/apiClient";
+import { LanguageContext } from "../context/LanguageContext";
 
 const Settings = () => {
   const { userType } = useAuth();
+  const { language, setLanguage, t } = useContext(LanguageContext);
   const [activeTab, setActiveTab] = useState("profile");
-  const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
@@ -51,7 +53,6 @@ const Settings = () => {
         const response = await api.get("/api/auth/me");
         const userData = response.data;
 
-        setUser(userData);
         setFormData({
           fullName: userData.fullName || userData.name || cachedName || "",
           email: userData.email || cachedEmail || "",
@@ -85,7 +86,7 @@ const Settings = () => {
       localStorage.setItem("userEmail", formData.email);
       localStorage.setItem("businessName", formData.organization);
       setMessage("Profile updated successfully!");
-    } catch (err) {
+    } catch {
       setMessage("Failed to update profile. Please try again.");
     } finally {
       setSaving(false);
@@ -93,9 +94,10 @@ const Settings = () => {
   };
 
   const tabs = [
-    { id: "profile", label: "Profile", icon: User },
-    { id: "notifications", label: "Notifications", icon: Bell },
+    { id: "profile", label: t.profile, icon: User },
+    { id: "notifications", label: t.notifications, icon: Bell },
     { id: "security", label: "Security", icon: Shield },
+    { id: "language", label: t.language, icon: Globe },
     { id: "pickup", label: "Pickup Preferences", icon: Truck },
     { id: "billing", label: "Billing", icon: CreditCard },
   ];
@@ -116,7 +118,7 @@ const Settings = () => {
       <Sidebar userType={userType || "admin"} />
 
       <div className="flex-1 ml-56 p-8">
-        <h1 className="text-2xl font-semibold text-gray-900 mb-6">Settings</h1>
+        <h1 className="text-2xl font-semibold text-gray-900 mb-6">{t.settings}</h1>
 
         <div className="flex gap-8">
           {/* Settings Navigation */}
@@ -364,6 +366,43 @@ const Settings = () => {
               </div>
             )}
 
+
+            {activeTab === "language" && (
+              <div>
+                <h2 className="text-lg font-semibold text-gray-900 mb-2">
+                  {t.languageSettings}
+                </h2>
+                <p className="text-sm text-gray-500 mb-6">{t.languageHelper}</p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl">
+                  {[
+                    { id: "en", label: t.english, helper: "Standard product language" },
+                    { id: "pcm", label: t.pidgin, helper: "Simple Nigerian Pidgin flow" },
+                  ].map((option) => {
+                    const selected = language === option.id;
+                    return (
+                      <button
+                        key={option.id}
+                        type="button"
+                        onClick={() => setLanguage(option.id)}
+                        className={`text-left rounded-lg border-2 p-4 transition-colors ${
+                          selected
+                            ? "border-[#2E5C47] bg-[#E8F5E9]"
+                            : "border-gray-200 bg-white hover:border-[#D1E7DD]"
+                        }`}
+                      >
+                        <span className="block text-sm font-semibold text-gray-900">
+                          {option.label}
+                        </span>
+                        <span className="block text-xs text-gray-500 mt-1">
+                          {option.helper}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
             {(activeTab === "pickup" || activeTab === "billing") && (
               <div className="text-center py-12">
                 <p className="text-gray-500">This section is coming soon...</p>
@@ -377,3 +416,4 @@ const Settings = () => {
 };
 
 export default Settings;
+

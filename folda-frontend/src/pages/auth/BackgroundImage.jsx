@@ -4,7 +4,7 @@ const BackgroundImage = () => {
   return (
     <>
       <img
-        src={`${import.meta.env.BASE_URL}/images/Ecobridge.jpg`}
+        src={`${import.meta.env.BASE_URL}/images/Folda.jpg`}
         alt="Background"
         className="absolute inset-0 w-full h-full object-cover opacity-20"
         loading="lazy"

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import {
   LayoutDashboard,
@@ -15,11 +15,13 @@ import {
 } from "lucide-react";
 import { useAuth } from "../../hooks/useAuth";
 import { api } from "../../services/apiClient";
+import { LanguageContext } from "../../context/LanguageContext";
 
 const Sidebar = ({ userType }) => {
   const navigate = useNavigate();
   const location = useLocation();
   const { logout } = useAuth();
+  const { t } = useContext(LanguageContext);
 
   // Replace useSidebar with local state
   const [isMobileOpen, setMobileOpen] = useState(false);
@@ -62,19 +64,19 @@ const Sidebar = ({ userType }) => {
   const getMenuItems = () => {
     const notificationItem = {
       id: "notifications",
-      label: "Notifications",
+      label: t.notifications,
       icon: Bell,
       path: "/notifications",
     };
     const historyItem = {
       id: "history",
-      label: "History",
+      label: t.history,
       icon: History,
       path: "/history",
     };
     const settingsItem = {
       id: "settings",
-      label: "Settings",
+      label: t.settings,
       icon: Settings,
       path: "/settings",
     };
@@ -84,19 +86,19 @@ const Sidebar = ({ userType }) => {
         return [
           {
             id: "dashboard",
-            label: "Dashboard",
+            label: t.dashboard,
             icon: LayoutDashboard,
             path: "/partner-homepage",
           },
           {
             id: "pickup-request",
-            label: "Pickup Request",
+            label: t.resourceListings,
             icon: Truck,
             path: "/pickup-requests",
           },
           {
             id: "request-pickup",
-            label: "Request Pickup",
+            label: t.requestPickup,
             icon: Truck,
             path: "/request-pickup",
           },
@@ -110,19 +112,19 @@ const Sidebar = ({ userType }) => {
         return [
           {
             id: "dashboard",
-            label: "Dashboard",
+            label: t.dashboard,
             icon: LayoutDashboard,
             path: "/pickup-requests",
           },
           {
             id: "log_waste",
-            label: "Log Waste",
+            label: t.classifyMaterial,
             icon: Trash2,
             path: "/waste-logging",
           },
           {
             id: "request-pickup",
-            label: "Request Pickup",
+            label: t.requestPickup,
             icon: Truck,
             path: "/request-pickup",
           },
@@ -135,25 +137,25 @@ const Sidebar = ({ userType }) => {
         return [
           {
             id: "dashboard",
-            label: "Dashboard",
+            label: t.dashboard,
             icon: LayoutDashboard,
             path: "/admin-dashboard",
           },
           {
             id: "pickup-request",
-            label: "Pickup Request",
+            label: t.resourceListings,
             icon: Truck,
             path: "/pickup-requests",
           },
           {
             id: "log_waste",
-            label: "Log Waste",
+            label: t.classifyMaterial,
             icon: Trash2,
             path: "/waste-logging",
           },
           {
             id: "request-pickup",
-            label: "Request Pickup",
+            label: t.requestPickup,
             icon: Truck,
             path: "/request-pickup",
           },
@@ -235,11 +237,11 @@ const Sidebar = ({ userType }) => {
             navigate("/");
           }}
           className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-left text-gray-600 hover:bg-[#D1E7DD] hover:text-[#2E5C47] transition-colors ${isCollapsed && !isMobile ? "justify-center px-2" : ""}`}
-          title={isCollapsed && !isMobile ? "Logout" : undefined}
+          title={isCollapsed && !isMobile ? t.logout : undefined}
         >
           <LogOut className="w-4 h-4 flex-shrink-0" />
           {(!isCollapsed || isMobile) && (
-            <span className="text-sm font-medium">Logout</span>
+            <span className="text-sm font-medium">{t.logout}</span>
           )}
         </button>
       </div>
@@ -316,3 +318,5 @@ const Sidebar = ({ userType }) => {
 };
 
 export default Sidebar;
+
+

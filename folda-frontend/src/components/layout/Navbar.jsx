@@ -1,7 +1,9 @@
-import React from "react";
+import React, { useContext } from "react";
 import { NavLink } from "react-router-dom";
+import { LanguageContext } from "../../context/LanguageContext";
 
 const Navbar = () => {
+  const { t } = useContext(LanguageContext);
   const linkClassName = ({ isActive }) =>
     `px-4 py-2 rounded-md text-sm font-medium transition-colors ${
       isActive
@@ -12,9 +14,7 @@ const Navbar = () => {
   return (
     <nav className="w-full border-b border-slate-200 bg-white/80 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-        <div className="text-lg font-semibold text-emerald-700">
-          EcoBridge
-        </div>
+        <div className="text-lg font-semibold text-emerald-700">{t.appName}</div>
         <div className="flex items-center gap-2">
           <NavLink to="/" className={linkClassName} end>
             Onboarding
@@ -23,13 +23,13 @@ const Navbar = () => {
             Login
           </NavLink>
           <NavLink to="/partner-homepage" className={linkClassName}>
-            Partner Home
+            {t.resourceListings}
           </NavLink>
           <NavLink to="/admin-dashboard" className={linkClassName}>
             Admin Dashboard
           </NavLink>
           <NavLink to="/pickup-requests" className={linkClassName}>
-            Pickup Requests
+            {t.requestPickup}
           </NavLink>
         </div>
       </div>
@@ -38,4 +38,3 @@ const Navbar = () => {
 };
 
 export default Navbar;
-
