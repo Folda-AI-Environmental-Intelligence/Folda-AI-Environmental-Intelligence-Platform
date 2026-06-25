@@ -15,6 +15,7 @@ import {
 import Sidebar from "../../components/layout/Sidebar";
 import { useAuth } from "../../hooks/useAuth";
 import { api } from "../../services/apiClient";
+import EngineStrip from "../../components/ui/EngineStrip";
 
 const AdminDashboard = () => {
   const [activeTab, setActiveTab] = useState("dashboard");
@@ -98,7 +99,7 @@ const AdminDashboard = () => {
 
   const stats = [
     {
-      label: "Total Waste Generated",
+      label: "Total Materials Logged",
       value: overview.totalWasteGeneratedKg ?? 0,
       unit: "Kg",
       change: "",
@@ -122,7 +123,7 @@ const AdminDashboard = () => {
       color: "#4A7C59",
     },
     {
-      label: "CO₂ Saved / SDG",
+      label: "SDG 15 Impact",
       value: impact.co2SavedKg ?? 0,
       unit: "Kg CO₂e",
       change:
@@ -214,13 +215,17 @@ const AdminDashboard = () => {
             <h1 className="text-3xl font-semibold text-gray-900 mb-1">
               Welcome {user?.name || user?.fullName || "Admin"}
             </h1>
-            <p className="text-sm text-gray-500">Admin Overview</p>
+            <p className="text-sm text-gray-500">Folda ecosystem overview for ReSourceIQ, Upura, Knode, and Vecta</p>
           </div>
           {/* ✅ FIX 1 applied here */}
           <div className="flex items-center gap-2 text-sm text-gray-500">
             {today}
             <Calendar className="w-4 h-4" />
           </div>
+        </div>
+
+        <div className="mb-8">
+          <EngineStrip />
         </div>
 
         {/* Stats Cards */}
@@ -255,10 +260,10 @@ const AdminDashboard = () => {
 
         {/* Charts */}
         <div className="grid grid-cols-2 gap-6 mb-8">
-          {/* Waste Generation Trends */}
+          {/* Material Recovery Trends */}
           <div className="bg-[#E8F5E9] rounded-lg p-4">
             <h3 className="text-sm font-semibold text-gray-900 mb-4">
-              Waste Generation Trends
+              Material Recovery Trends
             </h3>
             <div className="h-48">
               {wasteChartData.length === 0 ? (
@@ -318,10 +323,10 @@ const AdminDashboard = () => {
             </div>
           </div>
 
-          {/* Waste by Category */}
+          {/* Materials by Category */}
           <div className="bg-[#E8F5E9] rounded-lg p-4">
             <h3 className="text-sm font-semibold text-gray-900 mb-4">
-              Waste by Category
+              Materials by Category
             </h3>
             <div className="h-48">
               {wasteCategoryData.length === 0 ? (

@@ -179,7 +179,7 @@ const PickupRequests = () => {
       },
       {
         icon: "check",
-        count: `${statusCounts.Completed || 0} Completed Pickups`,
+        count: `${statusCounts.Completed || 0} Completed Recoveries`,
         subtext: "View History",
         color: "bg-[#7CB87C]",
       },
@@ -246,10 +246,10 @@ const PickupRequests = () => {
         <div className="flex justify-between items-start mb-6">
           <div>
             <h1 className="text-2xl font-semibold text-gray-900 mb-1">
-              Pickup Requests
+              Recovery Requests
             </h1>
             <p className="text-sm text-gray-500">
-              Manage your waste requests and track their status
+              Manage resource recovery requests and track Vecta coordination status
             </p>
           </div>
           <div className="flex items-center gap-2 text-sm text-gray-500">
@@ -353,7 +353,7 @@ const PickupRequests = () => {
           {!loading && !error && normalized.length === 0 && (
             <div className="col-span-2 text-sm text-gray-500 text-center py-8">
               {activeFilter === "All"
-                ? "No pickup requests yet."
+                ? "No recovery requests yet."
                 : `No "${activeFilter}" requests found.`}
             </div>
           )}

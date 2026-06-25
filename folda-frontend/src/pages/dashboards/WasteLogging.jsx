@@ -73,7 +73,7 @@ const WasteLogging = () => {
     setSubmitError("");
     setAiAnalysis(null);
     if (!imageFile) {
-      setSubmitError("Image is required. Please upload an image of the waste.");
+      setSubmitError("Image is required. Please upload an image of the material.");
       return;
     }
     setSubmitLoading(true);
@@ -119,7 +119,7 @@ const WasteLogging = () => {
         setSubmitError(
           err.response?.data?.message ||
             err.response?.data?.msg ||
-            "Unable to submit waste log. Please try again.",
+            "Unable to submit material listing. Please try again.",
         );
       })
       .finally(() => setSubmitLoading(false));
@@ -181,10 +181,10 @@ const WasteLogging = () => {
             <div className="flex justify-between items-start mb-6">
               <div>
                 <h1 className="text-2xl font-semibold text-gray-900 mb-1">
-                  Login New Waste
+                  Classify Material
                 </h1>
                 <p className="text-sm text-gray-500">
-                  Enter waste details so partners can request pickup or purchase
+                  Use ReSourceIQ to classify material, estimate value, and prepare it for recovery matching
                 </p>
               </div>
             </div>
@@ -205,10 +205,10 @@ const WasteLogging = () => {
         <div className="flex justify-between items-start mb-6">
           <div>
             <h1 className="text-2xl font-semibold text-gray-900 mb-1">
-              Login New Waste
+              Classify Material
             </h1>
             <p className="text-sm text-gray-500">
-              Enter waste details so partners can request pickup or purchase
+              Use ReSourceIQ to classify material, estimate value, and prepare it for recovery matching
             </p>
           </div>
           <div className="flex items-center gap-2 text-sm text-gray-500">
@@ -237,7 +237,7 @@ const WasteLogging = () => {
                 ) : (
                   <>
                     <p className="text-xs text-gray-400 mb-4">
-                      Upload an image to auto-classify waste
+                      Upload an image to auto-classify material
                     </p>
                     <div className="w-16 h-16 bg-gray-100 rounded-lg flex items-center justify-center mx-auto mb-4">
                       <Camera className="w-8 h-8 text-gray-300" />
@@ -297,22 +297,22 @@ const WasteLogging = () => {
               <textarea
                 value={formData.description}
                 onChange={(e) => handleChange("description", e.target.value)}
-                placeholder="Describe waste...&#10;e.g. leftover rice, vegetable peels"
+                placeholder="Describe material...&#10;e.g. cassava peels, textile offcuts, plastic bottles"
                 className="w-full bg-gray-50 border border-gray-200 rounded-lg p-3 text-sm min-h-[100px] resize-none focus:outline-none focus:ring-2 focus:ring-[#2E5C47]/20"
               />
               <div className="text-right text-xs text-gray-400 mt-1">0/200</div>
             </div>
 
-            {/* Waste Details */}
+            {/* Material Details */}
             <div>
               <h3 className="text-sm font-medium text-gray-900 mb-4">
-                Waste Details
+                Material Details
               </h3>
 
               <div className="space-y-4">
                 <div>
                   <label className="block text-xs text-gray-600 mb-1.5">
-                    Waste Category
+                    Material Category
                   </label>
                   <div className="relative">
                     <select
@@ -357,7 +357,7 @@ const WasteLogging = () => {
 
                 <div>
                   <label className="block text-xs text-gray-600 mb-2">
-                    Waste condition
+                    Material condition
                   </label>
                   <div className="flex gap-4">
                     <label className="flex items-center gap-2 cursor-pointer">
@@ -393,10 +393,10 @@ const WasteLogging = () => {
                 Location
               </h3>
 
-              {/* Pickup address */}
+              {/* Recovery pickup address */}
               <div className="mb-4">
                 <label className="block text-xs text-gray-600 mb-1.5">
-                  Pickup address
+                  Recovery pickup address
                 </label>
                 <input
                   type="text"
@@ -538,7 +538,7 @@ const WasteLogging = () => {
                 disabled={submitLoading}
                 className="flex-1 px-4 py-2.5 bg-[#4A7C59] text-white text-sm rounded-lg hover:bg-[#3d6649]"
               >
-                {submitLoading ? "Submitting…" : "Submit waste log"}
+                {submitLoading ? "Submitting…" : "Submit material listing"}
               </button>
             </div>
 
