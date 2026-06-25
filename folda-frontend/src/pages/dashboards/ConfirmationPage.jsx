@@ -81,19 +81,19 @@ const ConfirmationPage = () => {
               <CheckCircle className="w-5 h-5 text-green-600" />
             </div>
             <h1 className="text-2xl font-semibold text-gray-900">
-              Waste Logged Successfully!
+              Material Classified Successfully!
             </h1>
           </div>
           <p className="text-sm text-gray-500 ml-11">
-            Your waste log has been recorded successfully. Here is a summary of
+            Your material listing has been recorded successfully. Here is a ReSourceIQ summary of
             the information and recommendation for proper disposal
           </p>
         </div>
 
-        {/* Waste Summary */}
+        {/* Material Summary */}
         <div className="bg-gray-50 rounded-lg p-6 mb-6">
           <h3 className="text-sm font-medium text-gray-900 mb-4">
-            Waste Summary
+            Material Summary
           </h3>
 
           <div className="bg-white rounded-lg p-4 shadow-sm mb-4">
@@ -134,7 +134,7 @@ const ConfirmationPage = () => {
           </h3>
 
           <div className="bg-white rounded-lg p-4 shadow-sm">
-            <p className="text-xs text-gray-500 mb-1">Waste Classification</p>
+            <p className="text-xs text-gray-500 mb-1">ReSourceIQ Classification</p>
             <p className="text-sm text-gray-700 mb-3">
               Low-Protein Organics Suitable for Composting or Animal Feed
             </p>
@@ -156,7 +156,7 @@ const ConfirmationPage = () => {
             Recommendations
           </h3>
           <p className="text-xs text-gray-500 mb-4">
-            This waste is best suited for the following
+            Upura recommends the following recovery pathways
           </p>
 
           <div className="grid grid-cols-2 gap-4">
@@ -200,13 +200,13 @@ const ConfirmationPage = () => {
             onClick={handleLogAnother}
             className="px-6 py-2.5 border border-gray-300 text-gray-700 text-sm rounded-lg hover:bg-gray-50"
           >
-            Log Another Waste
+            Classify Another Material
           </button>
           <button
             onClick={handleRequestPickup}
             className="px-6 py-2.5 bg-[#4A7C59] text-white text-sm rounded-lg hover:bg-[#3d6649]"
           >
-            Request Waste Pickup
+            Request Recovery Pickup
           </button>
         </div>
       </div>

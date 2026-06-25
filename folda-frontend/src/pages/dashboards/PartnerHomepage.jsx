@@ -215,7 +215,7 @@ const PartnerHomepage = () => {
       console.warn(
         "Chat opened but receiverId is missing for listing:",
         listing.id,
-        "\nCheck that your backend populates createdBy._id on /api/partner/wastes",
+        "\nCheck that your backend populates createdBy._id on resource listings",
       );
     }
     navigate("/messages", {
@@ -276,7 +276,7 @@ const PartnerHomepage = () => {
               Good Morning {user?.name || user?.fullName || "Partner"}
             </h1>
             <p className="text-sm text-gray-500">
-              Discover available waste, connect with businesses, and manage
+              Discover available materials, connect with SMEs, and manage
               pickup requests efficiently.
             </p>
           </div>
@@ -288,10 +288,10 @@ const PartnerHomepage = () => {
 
         <div className="mb-4">
           <h2 className="text-lg font-semibold text-gray-900">
-            Available Waste Listings
+            Available Resource Listings
           </h2>
           <p className="text-xs text-gray-500">
-            Browse and request pickup for available waste material
+            Browse reusable materials, request pickup, and activate circular recovery
           </p>
         </div>
 
@@ -358,12 +358,12 @@ const PartnerHomepage = () => {
             )}
             {loading && (
               <div className="col-span-2 text-sm text-gray-600">
-                Loading available waste…
+                Loading available resources...
               </div>
             )}
             {!loading && !error && normalizedListings.length === 0 && (
               <div className="col-span-2 text-sm text-gray-500 text-center py-8">
-                No waste listings match your filters.
+                No resource listings match your filters.
               </div>
             )}
             {normalizedListings.map((listing) => (
