@@ -1,0 +1,55 @@
+﻿services:
+  db:
+    image: postgres:16-alpine
+    container_name: folda-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: folda
+      POSTGRES_PASSWORD: folda_password
+      POSTGRES_DB: folda
+    ports:
+      - "5432:5432"
+    volumes:
+      - folda_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U folda -d folda"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./folda-backend
+    container_name: folda-backend
+    restart: unless-stopped
+    environment:
+      FOLDA_APP_NAME: Folda API
+      FOLDA_ENV: development
+      FOLDA_DATABASE_URL: postgresql+psycopg://folda:folda_password@db:5432/folda
+      FOLDA_BACKEND_CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./folda-backend/app:/app/app
+
+  frontend:
+    build:
+      context: ./folda-frontend
+      dockerfile: Dockerfile
+    container_name: folda-frontend
+    restart: unless-stopped
+    environment:
+      VITE_API_BASE_URL: http://localhost:8000
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    volumes:
+      - ./folda-frontend/src:/app/src
+      - ./folda-frontend/public:/app/public
+
+volumes:
+  folda_pgdata:

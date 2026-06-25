@@ -12,3 +12,10 @@ pnpm-debug.log*
 
 .DS_Store
 Thumbs.db
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+.env.local
